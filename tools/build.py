@@ -75,7 +75,7 @@ main = '''
 ''', scripts=["books"], data=["books"]), encoding="utf-8")
 
 (ROOT / "essays.html").write_text(page("essays", "쓰고 · 사이시옷", '''
-<h1>작가는 아니지만 꾸준히 씁니다</h1>
+<h1>잘 쓰고 싶습니다</h1>
 <div class="es" id="es"><div class="idx" id="idx"><div class="chips m" id="yc"></div><div class="rows" id="rows"></div><div class="pg m" id="pg"></div></div><article class="rd" id="rd"></article></div>
 ''', scripts=["essays"], data=["essays"]), encoding="utf-8")
 
