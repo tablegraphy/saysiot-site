@@ -36,6 +36,7 @@
     var bg = getComputedStyle(root.querySelector(".sy")).getPropertyValue("--bg").trim();
     st.textContent =
       "html,body,#doz_body_wrap,#doz_wrap,#doz_body,.doz_body{background:" + bg + "!important}" +
+      "html,body{overflow-x:clip!important}" + // 아임웹 기본 행(doz_row)이 모바일에서 7px 넘치는 것을 막는다
       "#doz_header_wrap,#inline_header_fixed,._new_fixed_header,#doz_footer_wrap,#footer_wrap,.footer_wrap,#doz_mobile_footer,#mobile_footer{display:none!important}";
     window.SYR = root;
     window.SY_BASE = BASE;
