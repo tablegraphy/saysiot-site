@@ -15,8 +15,13 @@
   var root = host.attachShadow({ mode: "open" });
 
   // 아임웹 기본 머리·바닥을 숨기고 바탕색을 페이지 색에 맞춘다
+  var HIDE = "#doz_header_wrap,#inline_header_fixed,._new_fixed_header,#doz_footer_wrap,#footer_wrap,.footer_wrap,#doz_mobile_footer,#mobile_footer{display:none!important}";
+  var HUE = { index: 215, meet: 170, books: 275, essays: 345, lab: 125, tablegraphy: 300 }; // style.css 의 페이지별 --h 와 같게
+  var BG0 = "hsl(" + (HUE[page] || 215) + " 18% 38%)";
   var st = document.createElement("style");
   st.id = "sy-page-style";
+  // 파일을 받아 오기 전에도 아임웹 머리·바닥·흰 바탕이 번쩍이지 않게 먼저 깐다
+  st.textContent = "html,body,#doz_body_wrap,#doz_wrap,#doz_body,.doz_body{background:" + BG0 + "!important}" + HIDE;
   document.head.appendChild(st);
 
   function load(src) {
@@ -37,7 +42,7 @@
     st.textContent =
       "html,body,#doz_body_wrap,#doz_wrap,#doz_body,.doz_body{background:" + bg + "!important}" +
       "html,body{overflow-x:clip!important}" + // 아임웹 기본 행(doz_row)이 모바일에서 7px 넘치는 것을 막는다
-      "#doz_header_wrap,#inline_header_fixed,._new_fixed_header,#doz_footer_wrap,#footer_wrap,.footer_wrap,#doz_mobile_footer,#mobile_footer{display:none!important}";
+      HIDE;
     window.SYR = root;
     window.SY_BASE = BASE;
     window.SY_PATHS = { index: "/", meet: "/meet", books: "/books", essays: "/essays", lab: "/lab", tablegraphy: "/tablegraphy" };
