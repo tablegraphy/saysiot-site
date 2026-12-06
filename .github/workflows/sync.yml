@@ -23,6 +23,7 @@ jobs:
         env:
           CAL_ICS: ${{ secrets.CAL_ICS }}
         run: |
+          if [ -z "$CAL_ICS" ]; then echo "캘린더 주소 비밀값이 없어 일정은 건너뜀"; exit 0; fi
           uv run --python 3.12 --with icalendar --with recurring-ical-events python tools/ics_to_json.py "$CAL_ICS" "$RUNNER_TEMP/cal.json"
           python3 tools/make_data.py "$RUNNER_TEMP/cal.json"
       - name: 화면 파일 만들기
