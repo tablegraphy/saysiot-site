@@ -1,0 +1,51 @@
+{
+ "index": {
+  "title": "사이시옷",
+  "data": [],
+  "scripts": []
+ },
+ "meet": {
+  "title": "만나고 · 사이시옷",
+  "data": [
+   "schedule",
+   "meetups",
+   "books"
+  ],
+  "scripts": [
+   "schedule",
+   "meetups"
+  ]
+ },
+ "books": {
+  "title": "읽고 · 사이시옷",
+  "data": [
+   "books"
+  ],
+  "scripts": [
+   "books"
+  ]
+ },
+ "essays": {
+  "title": "쓰고 · 사이시옷",
+  "data": [
+   "essays"
+  ],
+  "scripts": [
+   "essays"
+  ]
+ },
+ "lab": {
+  "title": "만들고 · 사이시옷",
+  "data": [],
+  "scripts": []
+ },
+ "tablegraphy": {
+  "title": "일하고 · 사이시옷",
+  "data": [
+   "tablegraphy"
+  ],
+  "scripts": [
+   "tablegraphy"
+  ]
+ }
+}

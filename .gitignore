@@ -1,0 +1,6 @@
+.DS_Store
+tools/source/essays_all.json
+tools/source/meetups.json
+tools/make_tg.py
+tools/make_sheet_once.py
+__pycache__/
