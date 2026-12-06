@@ -1,8 +1,18 @@
+/* 일정은 구글 캘린더 '3. 사이시옷 (오피셜)'을 앱스 스크립트(일정 연동)로 열 때마다 읽어 온다.
+   캘린더에 있는 것만 나오고, 설명에 #비공개 를 쓰거나 비공개로 둔 일정은 나가지 않는다. 고치면 최대 5분 안에 반영. */
 (function(){
+  var FEED='https://script.google.com/macros/s/AKfycbwkEZBCbtO9WwwqO6nmuU3hp5gWSS3qfIOrUP_ZhAqy5EOcnkMYmeZmLaBXBSeplKK5/exec';
+  fetch(FEED).then(function(r){return r.json()}).then(function(j){
+    run((j.events||[]).map(function(e){return {d:e.date,end:e.endDate||'',t:(e.time||'').replace(/\s*–\s*/,'–'),n:e.title,k:e.category||''}}));
+  }).catch(function(){
+    $('#up').innerHTML='<div class="dim" style="display:block">일정을 불러오지 못했습니다.</div>';
+  });
+})();
+function run(all){
   var t=new Date();
   function pad(n){return String(n).padStart(2,'0')}
   var iso=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
-  var up=(window.TG.schedule||[]).filter(function(e){return e.d>=iso});
+  var up=all.filter(function(e){return (e.end||e.d)>=iso}).sort(function(a,b){return (a.d+a.t)<(b.d+b.t)?-1:1});
   var W='일월화수목금토';
   function shortDate(d){var x=new Date(d+'T00:00:00');return d.slice(5).replace('-','.')+' ('+W[x.getDay()]+')'}
   function rows(list){
@@ -10,7 +20,7 @@
     list.forEach(function(e){
       var ym=e.d.slice(0,7).replace('-','.');
       if(ym!==cur){cur=ym;h+='<div class="m dim mh">'+ym+'</div>'}
-      h+='<div><span class="m dim">'+shortDate(e.d)+'</span><span>'+esc(e.n)+'</span><span class="m dim r">'+[e.t,e.k].filter(Boolean).map(esc).join('  ·  ')+'</span></div>';
+      h+='<div><span class="m dim">'+shortDate(e.d)+'</span><span>'+esc(e.n)+'</span><span class="m dim r">'+[e.end?'~ '+e.end.slice(5).replace('-','.'):'',e.t,e.k].filter(Boolean).map(esc).join('  ·  ')+'</span></div>';
     });
     return h||'<div class="dim" style="display:block">예정된 일정이 없습니다.</div>';
   }
@@ -48,4 +58,4 @@
     $('#lv').hidden=v!=='list';$('#cv').hidden=v!=='cal';
     if(v==='cal')draw();
   }});
-})();
+}

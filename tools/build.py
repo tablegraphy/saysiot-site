@@ -18,14 +18,15 @@ def head_html(slug, href, keep):
     nav = "".join(f'<a href="{href(k)}"{" data-keep" if keep else ""}{" aria-current=page" if k == slug else ""}>{v}</a>' for k, v in NAV)
     return f'<header><div class="wrap"><a class="logo" href="{href("index")}"{" data-keep" if keep else ""}>사이시옷</a><nav>{nav}</nav></div></header>'
 
-def page(slug, title, body, scripts=(), data=(), wide=False):
+def page(slug, title, body, scripts=(), data=(), wide=False, foot=True):
+    FT = FOOT if foot else ""
     ds = "".join(f'<script src="data/{d}.js"></script>' for d in data)
     ss = "".join(f'<script src="assets/{s}.js"></script>' for s in scripts)
     cls = "wrap wide" if wide else "wrap"
     main = f'<main><div class="{cls}">\n{body}\n</div></main>'
     # 아임웹용 조각: 머리·본문·바닥을 한 덩어리로(그림자 DOM 안에 들어간다)
     (ROOT / "embed").mkdir(exist_ok=True)
-    (ROOT / "embed" / f"{slug}.html").write_text(head_html(slug, lambda k: PATHS[k], False) + main + FOOT, encoding="utf-8")
+    (ROOT / "embed" / f"{slug}.html").write_text(head_html(slug, lambda k: PATHS[k], False) + main + FT, encoding="utf-8")
     TITLES[slug] = {"title": title, "data": list(data), "scripts": list(scripts)}
     return f'''<!doctype html>
 <html lang="ko" data-page="{slug}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -33,7 +34,7 @@ def page(slug, title, body, scripts=(), data=(), wide=False):
 <body>
 {head_html(slug, lambda k: k + ".html", True)}
 {main}
-{FOOT}
+{FT}
 <script src="assets/app.js"></script>{ds}{ss}
 </body></html>
 '''
@@ -51,7 +52,7 @@ MEET_HEAD = ("좋은 대화를 나누고 집에 들어갈 때면 조금 더 나�
 main = '''
 <div class="home"><h1>다정한 대화를 수집합니다, 사이시옷</h1></div>
 '''
-(ROOT / "index.html").write_text(page("index", "사이시옷", main), encoding="utf-8")
+(ROOT / "index.html").write_text(page("index", "사이시옷", main, foot=False), encoding="utf-8")
 
 (ROOT / "meet.html").write_text(page("meet", "만나고 · 사이시옷", f'''
 <h1>모임을 좋아하는 내향인입니다</h1>
@@ -65,7 +66,7 @@ main = '''
 <section class="sec"><h2>모임</h2><div class="col"><p>{MEET_HEAD}</p></div></section>
 <section class="sec"><h2>정기 모임</h2><div id="reg"></div></section>
 <section class="sec"><h2>이벤트</h2><div id="one"></div></section>
-''', scripts=["schedule", "meetups"], data=["schedule", "meetups", "books"]), encoding="utf-8")
+''', scripts=["schedule", "meetups"], data=["meetups", "books"]), encoding="utf-8")
 
 (ROOT / "books.html").write_text(page("books", "읽고 · 사이시옷", '''
 <h1>오늘도 글로 배웁니다</h1>

@@ -1,4 +1,4 @@
-name: 시트·캘린더 반영
+name: 시트 반영
 on:
   schedule:
     - cron: "0 * * * *"     # 매시간
@@ -19,13 +19,6 @@ jobs:
           curl -fsSL "https://docs.google.com/spreadsheets/d/${{ vars.SHEET_ID }}/export?format=xlsx" -o "$RUNNER_TEMP/sheet.xlsx"
       - name: 책·글·모임·작업 만들기
         run: uv run --python 3.12 --with openpyxl --with pillow python tools/sync.py "$RUNNER_TEMP/sheet.xlsx" --covers "$RUNNER_TEMP/covers"
-      - name: 일정 만들기
-        env:
-          CAL_ICS: ${{ secrets.CAL_ICS }}
-        run: |
-          if [ -z "$CAL_ICS" ]; then echo "캘린더 주소 비밀값이 없어 일정은 건너뜀"; exit 0; fi
-          uv run --python 3.12 --with icalendar --with recurring-ical-events python tools/ics_to_json.py "$CAL_ICS" "$RUNNER_TEMP/cal.json"
-          python3 tools/make_data.py "$RUNNER_TEMP/cal.json"
       - name: 화면 파일 만들기
         run: python3 tools/build.py
       - name: 바뀐 게 있으면 올리기
@@ -33,4 +26,4 @@ jobs:
           git config user.name "saysiot-sync"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "자동 반영: 시트·캘린더" && git push; fi
+          if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "자동 반영: 시트" && git push; fi

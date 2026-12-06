@@ -66,8 +66,8 @@ footer .addr{margin-top:1.85em}
 .bk-i{cursor:pointer}.bk-i .l{cursor:pointer}
 .pop{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;outline:none;cursor:pointer}
 .pop figure{position:relative;width:min(240px,64vw);cursor:default}
-.pop img{display:block;width:100%;height:auto}
-.pop figcaption{position:absolute;left:-18px;bottom:-16px;max-width:calc(100% + 36px);background:var(--bg);color:var(--fg);padding:11px 14px 12px;font-size:13px;line-height:1.6}
+.pop img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px rgba(242,238,220,.16),0 14px 36px rgba(0,0,0,.55)}
+.pop figcaption{position:absolute;left:-18px;bottom:-16px;max-width:calc(100% + 36px);background:#1e1e20;color:var(--fg);box-shadow:0 8px 24px rgba(0,0,0,.5);padding:11px 14px 12px;font-size:13px;line-height:1.6}
 .pop figcaption b{display:block;font-weight:600}
 .pop figcaption span{display:block}
 .pop .l{display:block;margin-top:4px;border-bottom:1px dotted var(--fg);width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
