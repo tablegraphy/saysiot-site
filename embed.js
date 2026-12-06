@@ -47,7 +47,7 @@
     window.SY_BASE = BASE;
     window.SY_PATHS = { index: "/", meet: "/meet", books: "/books", essays: "/essays", lab: "/lab", tablegraphy: "/tablegraphy" };
     var seq = ["assets/app.js"].concat(info.data.map(function (d) { return "data/" + d + ".js"; }), info.scripts.map(function (s) { return "assets/" + s + ".js"; }));
-    return seq.reduce(function (p, s) { return p.then(function () { return load(s); }); }, Promise.resolve());
+    return Promise.all(seq.map(load)); // 동시에 받고, async=false 라서 실행은 순서대로
   }).catch(function (e) {
     root.innerHTML = "<p style=\"padding:40px;font:14px sans-serif\">불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>";
     if (window.console) console.error("[sy]", e);

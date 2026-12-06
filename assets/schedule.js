@@ -1,11 +1,20 @@
-/* 일정은 구글 캘린더 '3. 사이시옷 (오피셜)'을 앱스 스크립트(일정 연동)로 열 때마다 읽어 온다.
-   캘린더에 있는 것만 나오고, 설명에 #비공개 를 쓰거나 비공개로 둔 일정은 나가지 않는다. 고치면 최대 5분 안에 반영. */
+/* 일정은 구글 캘린더 '3. 사이시옷 (오피셜)'을 앱스 스크립트(일정 연동)로 읽어 온다.
+   캘린더에 있는 것만 나오고, 설명에 #비공개 를 쓰거나 비공개로 둔 일정은 나가지 않는다. 고치면 최대 5분 안에 반영.
+   앱스 스크립트가 느릴 때가 있어(1~15초), 지난번에 받은 일정을 브라우저에 저장해 두었다가 먼저 보여 주고 뒤에서 새로 확인한다. */
 (function(){
   var FEED='https://script.google.com/macros/s/AKfycbwkEZBCbtO9WwwqO6nmuU3hp5gWSS3qfIOrUP_ZhAqy5EOcnkMYmeZmLaBXBSeplKK5/exec';
-  fetch(FEED).then(function(r){return r.json()}).then(function(j){
-    run((j.events||[]).map(function(e){return {d:e.date,end:e.endDate||'',t:(e.time||'').replace(/\s*–\s*/,'–'),n:e.title,k:e.category||''}}));
+  var KEY='sy_feed_v1';
+  function conv(j){return (j.events||[]).map(function(e){return {d:e.date,end:e.endDate||'',t:(e.time||'').replace(/\s*–\s*/,'–'),n:e.title,k:e.category||''}})}
+  var cached=null,shown='';
+  try{cached=localStorage.getItem(KEY)}catch(e){}
+  if(cached){try{run(conv(JSON.parse(cached)));shown=cached}catch(e){cached=null}}
+  if(!cached)$('#up').innerHTML='<div class="dim" style="display:block">일정을 불러오는 중입니다.</div>';
+  fetch(FEED).then(function(r){return r.text()}).then(function(txt){
+    var j=JSON.parse(txt);
+    try{localStorage.setItem(KEY,txt)}catch(e){}
+    if(txt!==shown)run(conv(j));
   }).catch(function(){
-    $('#up').innerHTML='<div class="dim" style="display:block">일정을 불러오지 못했습니다.</div>';
+    if(!shown)$('#up').innerHTML='<div class="dim" style="display:block">일정을 불러오지 못했습니다.</div>';
   });
 })();
 function run(all){
@@ -59,4 +68,5 @@ function run(all){
     $('#lv').hidden=v!=='list';$('#cv').hidden=v!=='cal';
     if(v==='cal')draw();
   }});
+  if(!$('#cv').hidden)draw();
 }
