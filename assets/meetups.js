@@ -12,7 +12,7 @@
       +(bc?'<a class="bk m" href="'+hrefOf('books')+'?m='+encodeURIComponent(m.n)+(demo?'&demo=1':'')+(/[?&]c=/.test(location.search)?'&'+location.search.match(/c=[^&]*/)[0]:'')+'">함께 읽은 책 '+bc+'권 →</a>':'')
       +'</div></section>';
   }
-  var reg=ms.filter(function(m){return m.k==='정기'}),one=ms.filter(function(m){return m.k!=='정기'});
+  var reg=ms.filter(function(m){return m.k==='정기'}).sort(function(a,b){return (b.s==='진행 중')-(a.s==='진행 중')||a.o-b.o}),one=ms.filter(function(m){return m.k!=='정기'});
   $('#reg').innerHTML=reg.map(item).join('');
   $('#one').innerHTML=one.map(item).join('');
   if(/^#m\d+$/.test(location.hash)){var el=$(location.hash);if(el)el.scrollIntoView()}

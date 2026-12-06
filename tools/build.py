@@ -44,9 +44,6 @@ def kv(rows, cls=""):
 
 HEAD = ("좋은 대화를 나누고 집에 들어갈 때면 조금 더 나은 사람이 됩니다. 사이시옷은 그 다정한 기운이 오래 남도록 "
         "모임을 열고, 때로는 대화에서 나온 것들을 콘텐츠로 만드는 공간입니다.")
-MEET_HEAD = ("좋은 대화를 나누고 집에 들어갈 때면 조금 더 나은 사람이 됩니다. 일과 일 사이를 느리고 비효율적인 것들로 채울 대화 콘텐츠를 만듭니다. "
-             "잠시 숨을 고르고 다시 천천히 나아가는 힘이 될 거예요.")
-
 # 메인: 문장 두 개(소개 문단 + 굵은 한 줄)만 남긴다(공간·찾아오는 길·인스타그램은 뺐다. 12/7)
 main = '''
 <div class="home"><div><p>일과 일 사이를 느리고 비효율적인 것들로 채울 대화 콘텐츠를 만듭니다. 잠시 숨을 고르고 다시 천천히 나아가는 힘이 될 거예요.</p><h1>다정한 대화를 수집합니다, 사이시옷</h1></div></div>
@@ -63,7 +60,6 @@ main = '''
 <div class="list" id="ml"></div>
 </div>
 <section class="sec"><h2>찾아오는 길</h2><div class="col"><p>서울 마포구 양화로7길 14, 5층&emsp;<a href="{MAP}" target="_blank" rel="noopener">네이버 지도 ↗</a></p></div></section>
-<section class="sec"><h2>모임</h2><div class="col"><p>{MEET_HEAD}</p></div></section>
 <section class="sec"><h2>정기 모임</h2><div id="reg"></div></section>
 <section class="sec"><h2>이벤트</h2><div id="one"></div></section>
 ''', scripts=["schedule", "meetups"], data=["meetups", "books"]), encoding="utf-8")
