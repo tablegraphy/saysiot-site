@@ -55,7 +55,7 @@ main = '''
 (ROOT / "index.html").write_text(page("index", "사이시옷", main, foot=False), encoding="utf-8")
 
 (ROOT / "meet.html").write_text(page("meet", "만나고 · 사이시옷", f'''
-<h1>모임을 좋아하는 내향인입니다</h1>
+<h1>우리가 만나면 할 수 있는 일</h1>
 <p class="tabs m"><button type="button" data-v="list" aria-pressed="true">목록</button><button type="button" data-v="cal" aria-pressed="false">달력</button></p>
 <div id="lv"><div class="list" id="up"></div></div>
 <div id="cv" hidden>
