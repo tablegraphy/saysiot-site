@@ -24,7 +24,8 @@ function run(all){
     });
     return h||'<div class="dim" style="display:block">예정된 일정이 없습니다.</div>';
   }
-  $('#up').innerHTML=rows(up);
+  var lim=new Date(t.getFullYear(),t.getMonth(),t.getDate()+14);var limIso=lim.getFullYear()+'-'+pad(lim.getMonth()+1)+'-'+pad(lim.getDate());
+  $('#up').innerHTML=rows(up.filter(function(e){return e.d<=limIso}));  /* 목록은 오늘부터 2주, 나머지는 달력 */
 
   /* 달력 */
   var y0=t.getFullYear(),m0=t.getMonth();
