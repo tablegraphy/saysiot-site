@@ -47,22 +47,9 @@ MEET_HEAD = ("좋은 대화를 나누고 집에 들어갈 때면 조금 더 나�
              "일과 일 사이에 느리고 비효율적인 것들로 채울 시간과 공간이 필요하다고 생각했습니다. 가르치거나 참견하지 않고, "
              "잠시 숨을 고르며 서로의 요즘을 나눕니다. 때로는 대화에서 나온 것들을 모아 콘텐츠로 만듭니다.")
 
-# 메인
-main = f'''
-<h1>사이시옷</h1>
-<div class="col"><p>{HEAD}</p></div>
-
-<section class="sec" id="space"><h2>공간</h2>
-{kv([("5층", "큰 테이블 하나와 작은 테이블 둘, 테라스가 있습니다."), ("인원", "대화하는 모임은 8명 안팎, 노트북으로 작업하는 모임은 최대 10명까지 편하게 앉습니다. 11명 이상은 문의해 주세요."), ("예약", "네이버 예약에서 사이시옷을 찾아 주세요.")])}
-</section>
-
-<section class="sec" id="visit"><h2>찾아오는 길</h2>
-{kv([("주소", "서울 마포구 양화로7길 14, 5층 (서교동)"), ("가까운 역", "합정역 2번 출구에서 걸어서 1분"), ("주차", "건물 주차는 어렵습니다."), ("지도", f'<a href="{MAP}" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a>')])}
-</section>
-
-<section class="sec" id="insta"><h2>인스타그램</h2>
-{kv([("모임·공간", '<a href="https://www.instagram.com/saysiot/" target="_blank" rel="noopener">@saysiot ↗</a>'), ("팟캐스트", '<a href="https://www.instagram.com/saysiot.podcast/" target="_blank" rel="noopener">@saysiot.podcast ↗</a>')])}
-</section>
+# 메인: 한 문장만 남긴다(공간·찾아오는 길·인스타그램은 뺐다. 12/7)
+main = '''
+<div class="home"><h1>다정한 대화를 수집합니다, 사이시옷</h1></div>
 '''
 (ROOT / "index.html").write_text(page("index", "사이시옷", main), encoding="utf-8")
 

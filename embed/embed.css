@@ -153,3 +153,5 @@ footer .addr{margin-top:1.85em}
  .es.reading .rd{display:block}
  .es.reading .back{display:inline-block}
 }
+
+.home{min-height:46vh;display:flex;align-items:center}
