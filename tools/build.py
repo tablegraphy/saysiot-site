@@ -63,6 +63,7 @@ main = '''
 <div class="cal" id="cal"></div>
 <div class="list" id="ml"></div>
 </div>
+<section class="sec"><h2>찾아오는 길</h2><div class="col"><p>서울 마포구 양화로7길 14, 5층&emsp;<a href="{MAP}" target="_blank" rel="noopener">네이버 지도 ↗</a></p></div></section>
 <section class="sec"><h2>모임</h2><div class="col"><p>{MEET_HEAD}</p></div></section>
 <section class="sec"><h2>정기 모임</h2><div id="reg"></div></section>
 <section class="sec"><h2>이벤트</h2><div id="one"></div></section>
