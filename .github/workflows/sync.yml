@@ -1,0 +1,35 @@
+name: 시트·캘린더 반영
+on:
+  schedule:
+    - cron: "0 * * * *"     # 매시간
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: 시트 내려받기
+        run: |
+          curl -fsSL "https://docs.google.com/spreadsheets/d/${{ vars.SHEET_ID }}/export?format=xlsx" -o "$RUNNER_TEMP/sheet.xlsx"
+      - name: 책·글·모임·작업 만들기
+        run: uv run --python 3.12 --with openpyxl --with pillow python tools/sync.py "$RUNNER_TEMP/sheet.xlsx" --covers "$RUNNER_TEMP/covers"
+      - name: 일정 만들기
+        env:
+          CAL_ICS: ${{ secrets.CAL_ICS }}
+        run: |
+          uv run --python 3.12 --with icalendar --with recurring-ical-events python tools/ics_to_json.py "$CAL_ICS" "$RUNNER_TEMP/cal.json"
+          python3 tools/make_data.py "$RUNNER_TEMP/cal.json"
+      - name: 화면 파일 만들기
+        run: python3 tools/build.py
+      - name: 바뀐 게 있으면 올리기
+        run: |
+          git config user.name "saysiot-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "자동 반영: 시트·캘린더" && git push; fi

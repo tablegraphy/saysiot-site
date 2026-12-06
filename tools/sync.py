@@ -62,7 +62,10 @@ for r in table("책"):
     if not shown(r) or not r.get("제목"): continue
     ref = r.get("표지 파일") or ""
     if not ref and (covers / f"{r.get('번호')}.jpg").exists(): ref = f"{r.get('번호')}.jpg"   # 번호.jpg 가 있으면 쓴다
-    if not ref: ref = aladin_cover(r.get("서점 페이지"), r.get("번호")) or ""
+    if not ref and (ROOT / "img" / "books" / f"{r.get('번호')}.jpg").exists(): ref = f"{r.get('번호')}.jpg"   # 이미 만든 썸네일
+    aladin_new = False
+    if not ref:
+        ref = aladin_cover(r.get("서점 페이지"), r.get("번호")) or ""; aladin_new = bool(ref)
     im, fn = load_cover(ref, r.get("번호")) if ref else (None, None)
     if im is None:   # 표지가 없는 책(독립출판·절판 등)은 맨 뒤에 회색 네모로
         blanks.append({"id": r.get("번호"), "t": r["제목"], "a": r.get("저자") or "", "p": r.get("출판사") or "", "f": "",
@@ -70,7 +73,8 @@ for r in table("책"):
         continue
     w, h = im.size
     th = im.copy(); th.thumbnail((260, 400))
-    th.save(ROOT / "img" / "books" / fn, quality=72, optimize=True)
+    if not (ROOT / "img" / "books" / fn).exists() or (covers / fn).exists() or ref.startswith("http") or aladin_new:   # 이미 있는 썸네일은 다시 저장하지 않는다
+        th.save(ROOT / "img" / "books" / fn, quality=72, optimize=True)
     c = im.crop((int(w*.1), int(h*.1), int(w*.9), int(h*.9))).resize((24, 24))
     px = list(c.get_flattened_data() if hasattr(c, "get_flattened_data") else c.getdata()); n = len(px)
     hh, ss, vv = colorsys.rgb_to_hsv(sum(p[0] for p in px)/n/255, sum(p[1] for p in px)/n/255, sum(p[2] for p in px)/n/255)
