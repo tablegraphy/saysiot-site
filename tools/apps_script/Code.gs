@@ -1,6 +1,6 @@
 /** @OnlyCurrentDoc */
 /* 사이시옷 홈페이지 시트 읽기 (웹 앱). 이 시트의 책·글·모임·작업·함께한 곳 탭을 읽어 JSON 으로 준다.
-   주소 뒤에 ?d=books | essays | meetups | tg 를 붙인다. 결과는 5분 동안 저장해 두어 빠르게 돌려준다.
+   주소 뒤에 ?d=books | essays | meetups | tg 를 붙인다(글은 &since=2026-12-03 을 더하면 그 날짜 이후의 새 글만). 결과는 5분 동안 저장해 두어 빠르게 돌려준다.
    표지는 COVERS(번호 → [아임웹 주소, 가로세로비, 색상 h, 채도 s, 밝기 v])에 있는 책만 표지가 나온다.
    새 책을 시트에 적으면 표지가 올라가기 전까지는 맨 뒤에 회색 칸으로 나온다. */
 var CDN = 'https://cdn.imweb.me/upload/';
@@ -22,6 +22,10 @@ function doGet(e) {
     for (var k = 0; k < cnt; k++) put['c' + k + ':' + d] = txt.substr(k * size, size);
     put['n:' + d] = String(cnt);
     c.putAll(put, 300);
+  }
+  var since = e && e.parameter && e.parameter.since;
+  if (d === 'essays' && since) {   // 글: 이 날짜(포함) 이후의 새 글만
+    txt = JSON.stringify(JSON.parse(txt).filter(function (x) { return x.d >= since; }));
   }
   return out_(txt);
 }

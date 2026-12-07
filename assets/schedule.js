@@ -5,16 +5,18 @@
   var FEED='https://script.google.com/macros/s/AKfycbwkEZBCbtO9WwwqO6nmuU3hp5gWSS3qfIOrUP_ZhAqy5EOcnkMYmeZmLaBXBSeplKK5/exec';
   var KEY='sy_feed_v1';
   function conv(j){return (j.events||[]).map(function(e){return {d:e.date,end:e.endDate||'',t:(e.time||'').replace(/\s*–\s*/,'–'),n:e.title,k:e.category||''}})}
+  function up(c){var d=new Date(),p=function(n){return String(n).padStart(2,'0')},iso=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());return JSON.stringify(c.filter(function(e){return (e.end||e.d)>=iso}))}
   var cached=null,shown='';
   try{cached=localStorage.getItem(KEY)}catch(e){}
-  if(cached){try{run(conv(JSON.parse(cached)));shown=cached}catch(e){cached=null}}
+  if(!cached&&window.SY_SEED_CAL)cached=window.SY_SEED_CAL;
+  if(cached){try{var c0=conv(JSON.parse(cached));run(c0);shown=up(c0)}catch(e){cached=null}}
   if(!cached)$('#up').innerHTML='<div class="dim" style="display:block">일정을 불러오는 중입니다.</div>';
   fetch(FEED).then(function(r){return r.text()}).then(function(txt){
     var j=JSON.parse(txt);
     try{localStorage.setItem(KEY,txt)}catch(e){}
-    if(txt!==shown)run(conv(j));
+    var c1=conv(j);if(up(c1)!==shown)run(c1);
   }).catch(function(){
-    if(!shown)$('#up').innerHTML='<div class="dim" style="display:block">일정을 불러오지 못했습니다.</div>';
+    if(!cached)$('#up').innerHTML='<div class="dim" style="display:block">일정을 불러오지 못했습니다.</div>';
   });
 })();
 function run(all){
