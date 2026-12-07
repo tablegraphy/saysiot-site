@@ -9,7 +9,8 @@ var HIDE="#doz_header_wrap,#inline_header_fixed,._new_fixed_header,#doz_footer_w
 var st=document.createElement("style");st.id="sy-page-style";
 st.textContent="html,body,#doz_body_wrap,#doz_wrap,#doz_body,.doz_body{background:hsl(345 18% 38%)!important}"+HIDE;document.head.appendChild(st);
 function paint(){
-  root.innerHTML="<style>"+CSS+"</style><div class=\"sy\" data-page=\"essays\">"+HTML+"</div>";
+  root.innerHTML="<div class=\"sy\" data-page=\"essays\">"+HTML+"</div>";
+  var sty=document.createElement("sty"+"le");sty.textContent=CSS;root.insertBefore(sty,root.firstChild); /* 아임웹은 코드 안의 style 태그 글자를 지운다 */
   var bg=getComputedStyle(root.querySelector(".sy")).getPropertyValue("--bg").trim();
   st.textContent="html,body,#doz_body_wrap,#doz_wrap,#doz_body,.doz_body{background:"+bg+"!important}html,body{overflow-x:clip!important}"+HIDE;
 }
