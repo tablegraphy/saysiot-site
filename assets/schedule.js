@@ -29,7 +29,7 @@ function run(all){
     list.forEach(function(e){
       var ym=e.d.slice(0,7).replace('-','.');
       if(ym!==cur){cur=ym;h+='<div class="m dim mh">'+ym+'</div>'}
-      h+='<div><span class="m dim">'+shortDate(e.d)+'</span><span>'+esc(e.n)+'</span><span class="m dim r">'+[e.end?'~ '+e.end.slice(5).replace('-','.'):'',e.t,e.k].filter(Boolean).map(esc).join('  ·  ')+'</span></div>';
+      h+='<div><span class="m dim">'+shortDate(e.d)+'</span><span>'+esc(e.n)+'</span><span class="m dim r">'+[e.end?'~ '+e.end.slice(5).replace('-','.'):'',e.t,e.k==='정기'?'정기 모임':e.k].filter(Boolean).map(esc).join('  ·  ')+'</span></div>';
     });
     return h||'<div class="dim" style="display:block">예정된 일정이 없습니다.</div>';
   }

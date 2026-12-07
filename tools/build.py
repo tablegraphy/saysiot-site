@@ -2,7 +2,7 @@
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NAV = [("meet", "만나고"), ("books", "읽고"), ("essays", "쓰고"), ("lab", "만들고"), ("tablegraphy", "일하고")]
-MAP = "https://map.naver.com/p/search/" + "%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%99%94%EB%A1%9C7%EA%B8%B8%2014"
+MAP = "https://naver.me/xJGg521G"
 
 import re, json
 # 아임웹에서 쓰는 주소(사이트 주소 뒤). 아임웹 페이지를 만들 때 이 주소로 만든다
