@@ -18,7 +18,7 @@ main{flex:1;padding-bottom:72px}
 .dim{color:var(--dim)}
 header{padding:32px 0 0}
 header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
-.logo{font-weight:600}
+.logo{font-weight:700;font-size:1.5em;line-height:1}
 nav{display:flex;gap:26px;flex-wrap:wrap;justify-content:flex-end}
 nav a[aria-current]{border-bottom:1px solid var(--fg)}
 h1{font-size:15px;font-weight:600;margin:64px 0 30px}
