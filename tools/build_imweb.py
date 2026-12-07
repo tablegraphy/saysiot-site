@@ -16,6 +16,8 @@ def js(name):
     t = (ROOT / "assets" / f"{name}.js").read_text(encoding="utf-8")
     t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
     t = t.replace("imgBase+b.f", "b.f")       # 표지는 시트 데이터에서 아임웹 주소로 온다
+    for n in ("$", "hrefOf", "imgBase", "esc", "fmtDate", "keep"):   # 아임웹의 jQuery($)를 덮어쓰지 않도록 전역이 아닌 지역 변수로
+        t = t.replace(f"window.{n}=", f"{n}=")
     return t
 
 def q(s):  # 문자열 안의 // 와 </script 가 깨지지 않게
@@ -45,6 +47,7 @@ function start(TG){{
   window.SYR=root;window.SY_BASE="";window.TG=TG;
   window.SY_PATHS={json.dumps(PATHS)};
   (function(){{
+  var $,hrefOf,imgBase,esc,fmtDate,keep;
 {body}
   }})();
 }}
