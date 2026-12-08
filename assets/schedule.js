@@ -40,7 +40,7 @@ function run(all){
 
   /* 달력 */
   var y0=t.getFullYear(),m0=t.getMonth();
-  var last=up.length?up[up.length-1].d:iso;
+  var last=up.reduce(function(m,e){var x=e.end||e.d;return x>m?x:m},iso);
   var total=(parseInt(last.slice(0,4),10)-y0)*12+parseInt(last.slice(5,7),10)-1-m0;
   var mi=0;
   function draw(){
@@ -53,13 +53,13 @@ function run(all){
     for(var i=0;i<first;i++)h+='<div class="c e"></div>';
     for(var d=1;d<=days;d++){
       var ds=ym+'-'+pad(d);
-      var ev=up.filter(function(e){return e.d===ds});
+      var ev=up.filter(function(e){return e.d<=ds&&ds<=(e.end||e.d)});  /* 여러 날 일정은 기간의 모든 칸에 */
       h+='<div class="c'+(ds<iso?' past':'')+(ds===iso?' today':'')+'"><span class="m n">'+d+'</span>'
         +ev.map(function(e){return '<span class="ev"><b>'+esc(e.n)+'</b>'+(e.t?'<i class="m dim">'+esc(e.t.split('–')[0])+'</i>':'')+'</span><span class="dot">·</span>'}).join('')+'</div>';
     }
     var rest=(first+days)%7;if(rest)for(var j=rest;j<7;j++)h+='<div class="c e"></div>';
     $('#cal').innerHTML=h;
-    $('#ml').innerHTML=rows(up.filter(function(e){return e.d.slice(0,7)===ym}));
+    $('#ml').innerHTML=rows(up.filter(function(e){return e.d.slice(0,7)<=ym&&ym<=(e.end||e.d).slice(0,7)}));
   }
   $('#pv').onclick=function(){if(mi>0){mi--;draw()}};
   $('#nx').onclick=function(){if(mi<total){mi++;draw()}};
