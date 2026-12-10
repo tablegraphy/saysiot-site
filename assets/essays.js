@@ -19,7 +19,6 @@
     var ps=e.b.split(/\n{2,}/).map(function(p){return '<p>'+esc(p.trim())+'</p>'}).join('');
     rd.innerHTML='<button type="button" class="back m" id="back">← 목록</button><div class="meta m dim">'+e.d.replace(/-/g,'.')+'  ·  '+e.n.toLocaleString()+'자  ·  <a href="'+esc(e.u)+'" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></div>'+ps
       +'<div class="nv m"><button type="button" data-go="'+(i+1)+'"'+(i+1>=E.length?' hidden':'')+'>← 이전 글</button><button type="button" data-go="'+(i-1)+'"'+(i<=0?' hidden':'')+'>다음 글 →</button></div>';
-    history.replaceState(null,'','#'+i);
     if(scroll){box.classList.add('reading');window.scrollTo(0,0)}
   }
   $('#idx').addEventListener('click',function(e){

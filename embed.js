@@ -45,7 +45,7 @@
       HIDE;
     window.SYR = root;
     window.SY_BASE = BASE;
-    window.SY_PATHS = { index: "/", meet: "/meet", books: "/books", essays: "/essays", lab: "/lab", tablegraphy: "/tablegraphy" };
+    window.SY_PATHS = { index: "/", meet: "/meet", books: "/books", essays: "/text", lab: "/lab", tablegraphy: "/tablegraphy" };
     var seq = ["assets/app.js"].concat(info.data.map(function (d) { return "data/" + d + ".js"; }), info.scripts.map(function (s) { return "assets/" + s + ".js"; }));
     return Promise.all(seq.map(load)); // 동시에 받고, async=false 라서 실행은 순서대로
   }).catch(function (e) {

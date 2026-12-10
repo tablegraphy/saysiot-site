@@ -1,12 +1,12 @@
 """6개 페이지 HTML을 만든다. 문구는 여기와 data/*.js(시트에서 올 내용)에 있다."""
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-NAV = [("meet", "만나고"), ("books", "읽고"), ("essays", "쓰고"), ("lab", "만들고"), ("tablegraphy", "일하고")]
+NAV = [("meet", "만나고"), ("books", "읽고"), ("essays", "쓰고"), ("lab", "만들고"), ("walk", "걷고"), ("tablegraphy", "일하고")]
 MAP = "https://naver.me/xJGg521G"
 
 import re, json
 # 아임웹에서 쓰는 주소(사이트 주소 뒤). 아임웹 페이지를 만들 때 이 주소로 만든다
-PATHS = {"index": "/", "meet": "/meet", "books": "/books", "essays": "/essays", "lab": "/lab", "tablegraphy": "/tablegraphy"}
+PATHS = {"index": "/", "meet": "/meet", "books": "/books", "essays": "/text", "lab": "/lab", "walk": "/walk", "tablegraphy": "/tablegraphy"}
 FOOT = '''<footer><div class="wrap">
 <div><a href="https://www.instagram.com/saysiot/" target="_blank" rel="noopener">@saysiot ↗</a><a class="gap" href="https://www.instagram.com/tablegraphy/" target="_blank" rel="noopener">@tablegraphy ↗</a></div>
 <div>사이시옷은 테이블그라피가 만들어가는 브랜드입니다.</div>
@@ -77,7 +77,7 @@ main = '''
 
 LAB = [
  ("듣는 사이", "팟캐스트", "팟캐스트를 들으면서 들은 시간에 맞춰 댓글을 남기는 사이트입니다. 같은 방송을 들은 사람들의 이야기가 시간순으로 쌓입니다.", "saypod.saysiot.com", "https://saypod.saysiot.com/"),
- ("변한 사이", "도구", "PDF와 이미지를 서로 바꿔 주는 웹앱입니다.", "convert.saysiot.com", "https://convert.saysiot.com/"),
+ ("변한 사이", "도구", "PDF와 이미지를 서로 바꿔 주는 웹앱입니다.<br>유튜브 영상의 오디오를 추출하는 웹앱입니다. (비밀번호가 필요합니다)", "convert.saysiot.com", "https://convert.saysiot.com/"),
  ("팟캐스트 사이시옷", "팟캐스트", "기획과 진행, 제작을 맡고 있습니다. 팟빵, 애플 팟캐스트, 스포티파이에서 들을 수 있습니다.", "", ""),
  ("거북목 라디오", "팟캐스트", "터틀넥프레스와 함께 진행하고 제작합니다. 팟빵, 애플 팟캐스트, 스포티파이에서 들을 수 있습니다.", "", ""),
 ]

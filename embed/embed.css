@@ -1,7 +1,7 @@
 .sy{--h:215;--bg:hsl(var(--h) 18% 38%);--fg:#f2eedc;--dim:rgba(242,238,220,.64);--line:rgba(242,238,220,.42);--hi:rgba(242,238,220,.14);
 --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;--mono:"Menlo","D2Coding","Consolas",monospace}
 .sy[data-page=index]{--h:215}.sy[data-page=meet]{--h:170}
-.sy[data-page=tablegraphy]{--h:300}.sy[data-page=books]{--h:275}.sy[data-page=essays]{--h:345}.sy[data-page=lab]{--h:125}
+.sy[data-page=tablegraphy]{--h:300}.sy[data-page=books]{--h:275}.sy[data-page=essays]{--h:345}.sy[data-page=lab]{--h:125}.sy[data-page=walk]{--h:25}
 
 
 [hidden]{display:none!important}
@@ -128,7 +128,7 @@ footer .addr{margin-top:1.85em}
  .wrap{padding:0 20px}
  header{padding-top:22px}
  header .wrap{gap:12px}
- nav{justify-content:flex-end;gap:6px 14px;flex-wrap:nowrap;white-space:nowrap}
+ nav{justify-content:flex-end;gap:6px 10px;flex-wrap:nowrap;white-space:nowrap}
  h1{margin-top:40px;margin-bottom:24px}
  .sec{margin-top:48px}
  .kv,.mt,.lab>div{grid-template-columns:minmax(0,1fr);column-gap:0}

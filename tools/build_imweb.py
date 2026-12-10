@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FEED = re.search(r"https://script\.google\.com/macros/s/[\w-]+/exec", (ROOT / "tools/apps_script/README.md").read_text(encoding="utf-8")).group(0)
 HUE = {"index": 215, "meet": 170, "books": 275, "essays": 345, "lab": 125, "tablegraphy": 300}
-PATHS = {"index": "/", "meet": "/meet", "books": "/books", "essays": "/essays", "lab": "/lab", "tablegraphy": "/tablegraphy"}
+PATHS = {"index": "/", "meet": "/meet", "books": "/books", "essays": "/text", "lab": "/lab", "walk": "/walk", "tablegraphy": "/tablegraphy"}
 KEY = {"books": "books", "essays": "essays", "meetups": "meetups", "tablegraphy": "tg"}   # 데이터 이름 -> 앱스 스크립트 d 값
 pages = json.loads((ROOT / "embed/pages.json").read_text(encoding="utf-8"))
 css = (ROOT / "embed/embed.css").read_text(encoding="utf-8")
