@@ -60,12 +60,12 @@ function run(all){
       wks.push(lng.filter(function(e){return e.d<=b&&(e.end||e.d)>=a}));
     }
     for(var d=1;d<=days;d++){
-      var ds=ym+'-'+pad(d),col=(first+d-1)%7,wl=wks[Math.floor((first+d-1)/7)];
+      var ds=ym+'-'+pad(d),wl=wks[Math.floor((first+d-1)/7)];
       var ev=up.filter(function(e){return e.d<=ds&&ds<=(e.end||e.d)&&lng.indexOf(e)<0});  /* 1~2일 일정은 기간의 모든 칸에 */
       h+='<div class="c'+(ds<iso?' past':'')+(ds===iso?' today':'')+'"><span class="m n">'+d+'</span>'
         +wl.map(function(e){
           if(!(e.d<=ds&&ds<=e.end))return '<span class="ln x"></span>';
-          return '<span class="ln'+(e.d===ds?' st':'')+(e.end===ds?' en':'')+'"><u>'+((e.d===ds||col===0||d===1)?esc(e.n):'')+'</u></span>';
+          return '<span class="ln'+(e.d===ds?' st':'')+(e.end===ds?' en':'')+'"><u>'+((e.d===ds||d===1)?esc(e.n):'')+'</u></span>';
         }).join('')
         +ev.map(function(e){return '<span class="ev"><b>'+esc(e.n)+'</b>'+(e.t?'<i class="m dim">'+esc(e.t.split('–')[0])+'</i>':'')+'</span><span class="dot">·</span>'}).join('')+'</div>';
     }
