@@ -103,6 +103,11 @@ footer .addr{margin-top:1.85em}
 .cal .today .n{color:var(--fg);border-bottom:1px solid var(--fg);display:inline-block}
 .cal .ev{display:block;margin-top:2px}.cal .ev b{font-weight:400}.cal .ev i{display:block;font-style:normal;font-size:11px}
 .cal .dot{display:none}
+.cal .ln{display:block;height:22px;margin:0 -8px;border-bottom:.5px solid var(--fg);position:relative;white-space:nowrap;text-align:left;line-height:20px}
+.cal .ln.st{margin-left:0}.cal .ln.en{margin-right:0}.cal .ln.x{border-bottom-color:transparent}
+.cal .ln u{text-decoration:none;position:relative;z-index:1;padding-left:8px}.cal .ln.st u{padding-left:0}
+.cal .ln.st::before,.cal .ln.en::after{content:"";position:absolute;bottom:-3px;height:5px}
+.cal .ln.st::before{left:0;border-left:.5px solid var(--fg)}.cal .ln.en::after{right:0;border-right:.5px solid var(--fg)}
 #ml{display:none;margin-top:24px}
 .vt{text-align:left}.vt:hover{text-decoration:underline;text-underline-offset:3px}
 .list>.open{border-bottom-color:transparent}
@@ -140,6 +145,7 @@ footer .addr{margin-top:1.85em}
  .mt .st{margin-bottom:10px}
  .cal>div{min-height:46px;padding:4px 4px;text-align:center}
  .cal .ev{display:none}.cal .dot{display:block;line-height:.6;font-size:22px}
+ .cal .ln{margin:0 -4px;font-size:10px}.cal .ln u{padding-left:4px}.cal .ln.st u{padding-left:0}.cal .ln.st{margin-left:0}.cal .ln.en{margin-right:0}
  #ml{display:block}
  .wall{gap:16px 6px}
  .bk-i{flex-basis:calc(var(--ar)*104px);font-size:10px}

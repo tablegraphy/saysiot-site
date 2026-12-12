@@ -43,6 +43,8 @@ function run(all){
   var last=up.reduce(function(m,e){var x=e.end||e.d;return x>m?x:m},iso);
   var total=(parseInt(last.slice(0,4),10)-y0)*12+parseInt(last.slice(5,7),10)-1-m0;
   var mi=0;
+  function span(e){return (Date.parse((e.end||e.d)+'T00:00:00Z')-Date.parse(e.d+'T00:00:00Z'))/864e5+1}
+  var lng=up.filter(function(e){return e.end&&span(e)>=3}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
   function draw(){
     var y=y0+Math.floor((m0+mi)/12),m=(m0+mi)%12;
     var ym=y+'-'+pad(m+1);
@@ -51,10 +53,20 @@ function run(all){
     var first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
     var h=[].map.call(W,function(w){return '<div class="wd m dim">'+w+'</div>'}).join('');
     for(var i=0;i<first;i++)h+='<div class="c e"></div>';
+    /* 3일 이상 일정은 칸마다 글자를 반복하지 않고, 그 주를 가로지르는 선으로 */
+    var wks=[];
+    for(var w=0;w<Math.ceil((first+days)/7);w++){
+      var a=ym+'-'+pad(Math.max(1,w*7-first+1)),b=ym+'-'+pad(Math.min(days,w*7+7-first));
+      wks.push(lng.filter(function(e){return e.d<=b&&(e.end||e.d)>=a}));
+    }
     for(var d=1;d<=days;d++){
-      var ds=ym+'-'+pad(d);
-      var ev=up.filter(function(e){return e.d<=ds&&ds<=(e.end||e.d)});  /* 여러 날 일정은 기간의 모든 칸에 */
+      var ds=ym+'-'+pad(d),col=(first+d-1)%7,wl=wks[Math.floor((first+d-1)/7)];
+      var ev=up.filter(function(e){return e.d<=ds&&ds<=(e.end||e.d)&&lng.indexOf(e)<0});  /* 1~2일 일정은 기간의 모든 칸에 */
       h+='<div class="c'+(ds<iso?' past':'')+(ds===iso?' today':'')+'"><span class="m n">'+d+'</span>'
+        +wl.map(function(e){
+          if(!(e.d<=ds&&ds<=e.end))return '<span class="ln x"></span>';
+          return '<span class="ln'+(e.d===ds?' st':'')+(e.end===ds?' en':'')+'"><u>'+((e.d===ds||col===0||d===1)?esc(e.n):'')+'</u></span>';
+        }).join('')
         +ev.map(function(e){return '<span class="ev"><b>'+esc(e.n)+'</b>'+(e.t?'<i class="m dim">'+esc(e.t.split('–')[0])+'</i>':'')+'</span><span class="dot">·</span>'}).join('')+'</div>';
     }
     var rest=(first+days)%7;if(rest)for(var j=rest;j<7;j++)h+='<div class="c e"></div>';
