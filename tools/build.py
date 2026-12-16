@@ -59,7 +59,7 @@ main = '''
 <div class="cal" id="cal"></div>
 <div class="list" id="ml"></div>
 </div>
-<section class="sec ask"><h2>대관 문의</h2><p>사이시옷 공간은 사이시옷 멤버 혹은 멤버의 추천을 받은 모임에 한해 진행하고 있습니다.</p><a href="https://naver.me/xdMOFjcY" target="_blank" rel="noopener">대관 문의하기 ↗</a></section>
+<section class="sec ask"><h2>대관 문의</h2><p>사이시옷 공간 대관은 사이시옷 멤버 혹은 멤버의 추천을 받은 모임에 한해 진행하고 있습니다.</p><a href="https://naver.me/xdMOFjcY" target="_blank" rel="noopener">대관 문의하기 ↗</a></section>
 <section class="sec"><h2>사이시옷 위치</h2><div class="col"><p>서울 마포구 양화로7길 14, 5층&emsp;<a href="{MAP}" target="_blank" rel="noopener">네이버 지도 ↗</a></p></div></section>
 <section class="sec"><h2>정기 모임</h2><div id="reg"></div></section>
 <section class="sec"><h2>이벤트</h2><div id="one"></div></section>
@@ -80,7 +80,7 @@ LAB = [
  ("듣는 사이", "팟캐스트", "팟캐스트를 들으면서 들은 시간에 맞춰 댓글을 남기는 사이트입니다. 같은 방송을 들은 사람들의 이야기가 시간순으로 쌓입니다.", "saypod.saysiot.com", "https://saypod.saysiot.com/"),
  ("변한 사이", "도구", "PDF와 이미지를 서로 바꿔 주는 웹앱입니다.<br>유튜브 영상의 오디오를 추출하는 웹앱입니다. (비밀번호가 필요합니다)", "saysiot.com/convert", "https://www.saysiot.com/convert"),
  ("팟캐스트 사이시옷", "팟캐스트", "기획과 진행, 제작을 맡고 있습니다. 팟빵, 애플 팟캐스트, 스포티파이에서 들을 수 있습니다.", "", ""),
- ("거북목 라디오", "팟캐스트", "터틀넥프레스와 함께 진행하고 제작합니다. 팟빵, 애플 팟캐스트, 스포티파이에서 들을 수 있습니다.", "", ""),
+ ("거북목 라디오", "팟캐스트", "터틀넥프레스와 함께 진행하고 제작합니다. 팟빵, 애플 팟캐스트, 스포티파이에서 들을 수 있습니다.", "litt.ly/turtleneckpress", "https://litt.ly/turtleneckpress"),
 ]
 lab = "".join(f'<div><div><h3>{n}</h3><div class="m dim">{k}</div></div><div><p>{d}</p>' + (f'<p class="m"><a href="{u}" target="_blank" rel="noopener">{a} ↗</a></p>' if u else "") + "</div></div>" for n, k, d, a, u in LAB)
 (ROOT / "lab.html").write_text(page("lab", "만들고 · 사이시옷", f'''
