@@ -26,6 +26,7 @@ h1{font-size:15px;font-weight:600;margin:64px 0 30px}
 .col p+p{margin-top:1em}
 .sec{margin-top:64px}
 .sec>h2{font-size:15px;font-weight:600;margin-bottom:22px}
+.ask{border:1px solid var(--fg);padding:24px 28px}.ask>h2{margin-bottom:8px}.ask>a{display:inline-block;margin-top:18px;padding:6px 18px;border:1px solid var(--fg)}.ask>a:hover{text-decoration:none;background:var(--hi)}.ask+.sec{margin-top:92px}
 .kv{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:36px}
 .kv>dt{text-align:right;color:var(--dim);padding:3px 0}
 .kv>dd{padding:3px 0 14px}
@@ -136,6 +137,7 @@ footer .addr{margin-top:1.85em}
  nav{justify-content:flex-end;gap:6px 10px;flex-wrap:nowrap;white-space:nowrap}
  h1{margin-top:40px;margin-bottom:24px}
  .sec{margin-top:48px}
+ .ask{padding:20px 18px}.ask>a{display:block;text-align:center}.ask+.sec{margin-top:74px}
  .kv,.mt,.lab>div{grid-template-columns:minmax(0,1fr);column-gap:0}
  .kv>dt{text-align:left;padding-bottom:0;font-size:12.5px}
  .kv>dd{padding-bottom:16px}
