@@ -67,7 +67,7 @@ main = '''
 
 (ROOT / "books.html").write_text(page("books", "읽고 · 사이시옷", '''
 <h1>오늘도 글로 배웁니다</h1>
-<div class="chips m" id="chips" hidden></div>
+<div class="bar"><div class="chips m" id="chips" hidden></div><div class="chips m views" id="views"><button type="button" data-v="cover">표지</button><button type="button" data-v="shelf">책장</button></div></div>
 <div class="wall" id="wall"></div>
 ''', scripts=["books"], data=["books"]), encoding="utf-8")
 
