@@ -8,6 +8,8 @@ books = json.JSONDecoder().raw_decode(js[js.index("window.TG.books=") + 16:])[0]
 for i, b in enumerate(books):
     if i % 5:
         b.update(k="data:image/gif;base64,R0lGODlhAQABAAAAACw=", kr=[.05, .08, .16][i % 3], kh=[182, 200, 225, 280][i % 4])
+for b in books[::10]:
+    b.pop("k", None); b["kc"] = ["#ff0000", "#000000"]
 body = (ROOT / "embed/books.html").read_text(encoding="utf-8")
 src = "\n".join((ROOT / f"assets/{n}.js").read_text(encoding="utf-8") for n in ("app", "books"))
 css = (ROOT / "assets/style.css").read_text(encoding="utf-8")
@@ -22,6 +24,7 @@ function run(){
   var w=q('#wall').getBoundingClientRect();
   out.inside=all('#wall .bk').every(function(e){var r=e.getBoundingClientRect();return r.left>=w.left-1&&r.right<=w.right+1});
   out.noPhoto=all('#wall .bk .nop').length>0;
+  out.coverColor=all('#wall .bk .nop').some(function(e){return e.style.backgroundColor==='rgb(255, 0, 0)'});
   out.saved=localStorage.getItem('sy_books_view')==='shelf';
   all('#wall .bk')[3].click();out.popup=!!q('.pop')&&!q('.pop').hidden;q('.pop').click();
   var chip=all('#chips [data-n]')[1];chip.click();var n=all('#wall .bk').length;out.filtered=n>0&&n<total;all('#chips [data-n]')[0].click();

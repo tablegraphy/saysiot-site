@@ -13,8 +13,9 @@
     if(b.k)inner='<img loading="lazy" alt="" src="'+esc(b.k)+'">';
     else{
       var v=b.v||0,s=(b.s||0)*.7,f=function(n){var k=(n+(b.h||0)/60)%6;return Math.round(255*(v-v*s*Math.max(0,Math.min(k,4-k,1))))};
-      var c=b.f?[f(5),f(3),f(1)]:[214,207,189],fg=(.3*c[0]+.6*c[1]+.1*c[2])>140?'#222':'#f4efe2';
-      inner='<span class="nop" style="background:rgb('+c+');color:'+fg+'"><i>'+esc(b.t.split(':')[0])+'</i></span>';
+      var c=b.f?[f(5),f(3),f(1)]:[214,207,189],fg=(.3*c[0]+.6*c[1]+.1*c[2])>140?'#222':'#f4efe2',bg='rgb('+c+')';
+      if(b.kc){bg=b.kc[0];fg=b.kc[1]}
+      inner='<span class="nop" style="background:'+esc(bg)+';color:'+esc(fg)+'"><i>'+esc(b.t.split(':')[0])+'</i></span>';
     }
     return{w:w,h:h,n:num(b),html:function(st){return '<button type="button" class="bk" data-id="'+esc(b.id)+'" aria-label="'+esc(b.t)+'" title="'+esc(b.t)+'" style="width:'+w+'px;height:'+h+'px;'+(st||'')+'">'+inner+'</button>'}};
   }
