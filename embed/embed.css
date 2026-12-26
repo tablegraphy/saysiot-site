@@ -111,7 +111,7 @@ footer .addr{margin-top:1.85em}
 .cal>div{border-top:1px dotted var(--line);border-left:1px dotted var(--line);padding:6px 8px;min-height:96px;font-size:12.5px;line-height:1.5}
 .cal>.wd{min-height:0;padding:4px 8px}
 .cal .n{display:block;margin-bottom:4px;color:var(--dim)}
-.cal .past .n{opacity:.4}
+.cal .past .n,.cal .past .ev,.cal .past .dot,.cal .past .ln{opacity:.4}
 .cal .today .n{color:var(--fg);border-bottom:1px solid var(--fg);display:inline-block}
 .cal .ev{display:block;margin-top:2px}.cal .ev b{font-weight:400}.cal .ev i{display:block;font-style:normal;font-size:11px}
 .cal .dot{display:none}

@@ -5,16 +5,15 @@
   var FEED='https://script.google.com/macros/s/AKfycbwkEZBCbtO9WwwqO6nmuU3hp5gWSS3qfIOrUP_ZhAqy5EOcnkMYmeZmLaBXBSeplKK5/exec';
   var KEY='sy_feed_v1';
   function conv(j){return (j.events||[]).map(function(e){return {d:e.date,end:e.endDate||'',t:(e.time||'').replace(/\s*–\s*/,'–'),n:e.title,k:e.category||''}})}
-  function up(c){var d=new Date(),p=function(n){return String(n).padStart(2,'0')},iso=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());return JSON.stringify(c.filter(function(e){return (e.end||e.d)>=iso}))}
   var cached=null,shown='';
   try{cached=localStorage.getItem(KEY)}catch(e){}
   if(!cached&&window.SY_SEED_CAL)cached=window.SY_SEED_CAL;
-  if(cached){try{var c0=conv(JSON.parse(cached));run(c0);shown=up(c0)}catch(e){cached=null}}
+  if(cached){try{var c0=conv(JSON.parse(cached));run(c0);shown=JSON.stringify(c0)}catch(e){cached=null}}
   if(!cached)$('#up').innerHTML='<div class="dim" style="display:block">일정을 불러오는 중입니다.</div>';
   fetch(FEED).then(function(r){return r.text()}).then(function(txt){
     var j=JSON.parse(txt);
     try{localStorage.setItem(KEY,txt)}catch(e){}
-    var c1=conv(j);if(up(c1)!==shown)run(c1);
+    var c1=conv(j);if(JSON.stringify(c1)!==shown)run(c1);
   }).catch(function(){
     if(!cached)$('#up').innerHTML='<div class="dim" style="display:block">일정을 불러오지 못했습니다.</div>';
   });
@@ -23,7 +22,8 @@ function run(all){
   var t=new Date();
   function pad(n){return String(n).padStart(2,'0')}
   var iso=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
-  var up=all.filter(function(e){return (e.end||e.d)>=iso}).sort(function(a,b){return (a.d+a.t)<(b.d+b.t)?-1:1});
+  var every=all.slice().sort(function(a,b){return (a.d+a.t)<(b.d+b.t)?-1:1});
+  var up=every.filter(function(e){return (e.end||e.d)>=iso});  /* 목록은 다가오는 일정만, 달력은 지난 일정도(흐리게) */
   var W='일월화수목금토';
   function shortDate(d){var x=new Date(d+'T00:00:00');return d.slice(5).replace('-','.')+' ('+W[x.getDay()]+')'}
   function rows(list){
@@ -42,14 +42,14 @@ function run(all){
   var y0=t.getFullYear(),m0=t.getMonth();
   var last=up.reduce(function(m,e){var x=e.end||e.d;return x>m?x:m},iso);
   var total=(parseInt(last.slice(0,4),10)-y0)*12+parseInt(last.slice(5,7),10)-1-m0;
-  var mi=0;
+  var mi=0,lo=Math.min(0,(2026-y0)*12+10-m0);  /* 달력은 2026년 11월까지 거슬러 간다 */
   function span(e){return (Date.parse((e.end||e.d)+'T00:00:00Z')-Date.parse(e.d+'T00:00:00Z'))/864e5+1}
-  var lng=up.filter(function(e){return e.end&&span(e)>=3}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+  var lng=every.filter(function(e){return e.end&&span(e)>=3}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
   function draw(){
-    var y=y0+Math.floor((m0+mi)/12),m=(m0+mi)%12;
+    var y=y0+Math.floor((m0+mi)/12),m=((m0+mi)%12+12)%12;
     var ym=y+'-'+pad(m+1);
     $('#mn').textContent=y+'.'+pad(m+1);
-    $('#pv').disabled=mi<=0;$('#nx').disabled=mi>=total;
+    $('#pv').disabled=mi<=lo;$('#nx').disabled=mi>=total;
     var first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
     var h=[].map.call(W,function(w){return '<div class="wd m dim">'+w+'</div>'}).join('');
     for(var i=0;i<first;i++)h+='<div class="c e"></div>';
@@ -61,7 +61,7 @@ function run(all){
     }
     for(var d=1;d<=days;d++){
       var ds=ym+'-'+pad(d),wl=wks[Math.floor((first+d-1)/7)];
-      var ev=up.filter(function(e){return e.d<=ds&&ds<=(e.end||e.d)&&lng.indexOf(e)<0});  /* 1~2일 일정은 기간의 모든 칸에 */
+      var ev=every.filter(function(e){return e.d<=ds&&ds<=(e.end||e.d)&&lng.indexOf(e)<0});  /* 1~2일 일정은 기간의 모든 칸에 */
       h+='<div class="c'+(ds<iso?' past':'')+(ds===iso?' today':'')+'"><span class="m n">'+d+'</span>'
         +wl.map(function(e){
           if(!(e.d<=ds&&ds<=e.end))return '<span class="ln x"></span>';
@@ -71,9 +71,9 @@ function run(all){
     }
     var rest=(first+days)%7;if(rest)for(var j=rest;j<7;j++)h+='<div class="c e"></div>';
     $('#cal').innerHTML=h;
-    $('#ml').innerHTML=rows(up.filter(function(e){return e.d.slice(0,7)<=ym&&ym<=(e.end||e.d).slice(0,7)}));
+    $('#ml').innerHTML=ym<iso.slice(0,7)?'':rows(up.filter(function(e){return e.d.slice(0,7)<=ym&&ym<=(e.end||e.d).slice(0,7)}));
   }
-  $('#pv').onclick=function(){if(mi>0){mi--;draw()}};
+  $('#pv').onclick=function(){if(mi>lo){mi--;draw()}};
   $('#nx').onclick=function(){if(mi<total){mi++;draw()}};
   var tabs=SYX.querySelectorAll('.tabs button');
   [].forEach.call(tabs,function(b){b.onclick=function(){

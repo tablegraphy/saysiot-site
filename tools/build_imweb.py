@@ -40,8 +40,7 @@ CAL = None
 def cal_seed():
     global CAL
     if CAL is None:
-        j = json.loads(fetch(CAL_FEED)); today = date.today().isoformat()
-        j["events"] = [e for e in j.get("events", []) if (e.get("endDate") or e.get("date") or "") >= today]
+        j = json.loads(fetch(CAL_FEED))
         CAL = json.dumps(j, ensure_ascii=False, separators=(",", ":"))
     return CAL
 
